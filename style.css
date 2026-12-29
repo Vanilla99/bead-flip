@@ -1,0 +1,215 @@
+:root {
+  color-scheme: light;
+  --ink: #182f38;
+  --teal: #08634f;
+  --forest: #074d3e;
+  --muted: #50635f;
+  --line: #cfdbd0;
+  --paper: #fbf9f1;
+  --mint: #e2f0e5;
+  --rust: #9a321c;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+[hidden], .symbols { display: none !important }
+body, h1, h2, p, figure { margin: 0 }
+body { padding: 0 0 max(26px, env(safe-area-inset-bottom)) }
+button, input, a { font: inherit; color: inherit }
+button, a { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; font-weight: 650; line-height: 1.25; cursor: pointer; text-decoration: none; border: none; background: transparent; touch-action: manipulation; border-radius: 10px }
+button:disabled, a[aria-disabled=true] { cursor: default; opacity: .45; pointer-events: none }
+button:active:not(:disabled), a:active { transform: translateY(1px) }
+:focus-visible { outline: 3px solid #bd531b; outline-offset: 3px }
+.icon { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round }
+.shell { max-width: 1176px; width: calc(100% - 104px); margin: auto }
+header, nav, .brand, .start, .privacy, .orientation, .workTitle, .toolbar, .count, .stepper, .back, .dialogTitle { display: flex; align-items: center }
+header, .workTitle, .dialogTitle, .count { justify-content: space-between }
+header { padding: 25px 0; border-bottom: 1px solid var(--line) }
+.brand { padding: 0; gap: 12px; font-size: 23px; font-weight: 800; letter-spacing: -.035em }
+nav { gap: 15px; font-size: 14px }
+nav button { color: #36534d }
+nav .icon { width: 17px; height: 17px }
+#language { border: 1px solid #c8d6cb; padding: 0 14px; min-height: 40px; border-radius: 100px }
+#landing { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.23fr); gap: clamp(38px, 5.1vw, 80px); padding-top: clamp(44px, 8.8vh, 98px) }
+.intro h1 { font-size: clamp(42px, 5.4vw, 73px); font-weight: 850; line-height: 1.22; letter-spacing: -.045em; margin-left: -.04em }
+.intro h1 span:last-child { color: var(--teal) }
+:lang(en) .intro h1 { font-size: clamp(39px, 4.35vw, 58px); line-height: 1.08; letter-spacing: -.037em }
+.lede { max-width: 22em; margin-top: 23px; font-size: 18px; line-height: 1.72; color: #3e534f }
+.start { gap: clamp(12px, 2vw, 26px); margin-top: 34px }
+.primary { min-height: 54px; border-radius: 14px; color: white; background: var(--teal); font-size: 17px; font-weight: 700; padding: 0 24px; gap: 10px }
+.start .primary { min-width: min(205px, 54%) }
+.quiet, .back { color: var(--teal); padding: 0 4px; font-size: 15px }
+.quiet .icon, .back .icon { width: 18px; height: 18px }
+.privacy { gap: 6px; margin-top: 14px; font-size: 13px; color: var(--muted) }
+.privacy .icon { width: 15px; height: 15px }
+.showcase {
+  position: relative; padding: clamp(20px, 2.7vw, 36px) clamp(20px, 3vw, 42px) clamp(18px, 2vw, 27px);
+  border-radius: 28px; background: radial-gradient(#53886d21 1.1px, transparent 1.2px) center/17px 17px var(--mint);
+}
+.switch { display: flex; border-radius: 14px; padding: 4px; background: #cddfd3; margin-inline: auto }
+.switch button { flex: 1; min-height: 41px; color: #37564c; font-size: 15px; padding: 0 13px }
+.switch button[aria-pressed=true] { color: var(--forest); background: white; box-shadow: 0 2px 3px #25443d1a }
+.showcase .switch { max-width: 330px }
+.compare { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; margin: 26px auto 16px; max-width: 478px; gap: 12px; text-align: center }
+.compare div { min-width: 0 }
+.compare span { display: block; margin-bottom: 8px; font-size: 14px; color: #34594e; font-weight: 720 }
+.compare canvas { display: block; width: 100%; height: auto; border-radius: 13px; background: #fffef9; outline: 1px solid #bfd5c8; box-shadow: 0 4px 0 #bad0bf }
+.compare .icon { width: 100%; height: auto; aspect-ratio: 1; color: var(--teal); margin-top: 32px; stroke-width: 1.65 }
+.showcase figcaption { text-align: center; font-size: 15px; color: #164e3e; font-weight: 620; margin-top: 24px }
+.showcase[data-photo=true] figcaption, .showcase[data-photo=true] #afterLabel { color: var(--rust) }
+.orientation { grid-column: 1 / -1; gap: 26px; padding: 26px 0; border-top: 1px solid var(--line) }
+.orientation h2 { font-size: 19px; flex: none; line-height: 1.3 }
+.orientation p { max-width: 54em; font-size: 15px; color: var(--muted) }
+#feedback, #countError, #invalidCrop { font-size: 14px; font-weight: 550; color: var(--rust) }
+#feedback { background: #fce8da; border-radius: 10px; margin-top: 16px; padding: 12px 16px }
+.workTitle { padding: 24px 0 20px }
+.workTitle h1 { font-size: clamp(22px, 2.1vw, 31px); letter-spacing: -.03em; outline: none; line-height: 1.25 }
+.editor { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(290px, 31%); gap: clamp(26px, 4vw, 58px) }
+.artboard { border-radius: 18px; overflow: hidden; background: #e5ece5; border: 1px solid #c6d6cb }
+.viewport { background: radial-gradient(#52736627 1.1px, transparent 1.2px) center/16px 16px; height: clamp(430px, 60vh, 720px) }
+#stage { display: block; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; cursor: crosshair; outline-offset: -4px }
+.toolbar { padding: 5px 10px; background: #fffefa; border-top: 1px solid var(--line); gap: 5px }
+.toolbar button { min-width: 44px; padding: 0 10px; min-height: 42px; font-size: 14px; color: var(--teal) }
+#minus, #plus, .stepper button { font-size: 23px; font-weight: 500 }
+#zoom { font: 650 14px/1.1 ui-monospace, monospace; text-align: center; min-width: 54px }
+#lines { margin-left: auto; border: 1px solid var(--line) }
+#lines[aria-pressed=true] { background: #dbefe5; border-color: #94baaa; color: var(--forest) }
+.settings { padding: 12px 0 }
+.settings h2 { font-size: 20px; line-height: 1.3; margin-bottom: 16px }
+.instructions, #sideHint { color: #324842; line-height: 1.65 }
+.count { margin-top: 21px; gap: 6px }
+.count label { font-weight: 700; font-size: 18px }
+.stepper { border-radius: 12px; background: white; box-shadow: inset 0 0 0 1px #acbbb1; max-width: 60% }
+.stepper input { width: 76px; font-size: 18px; font-weight: 650; line-height: 1.2; padding: 0; height: 40px; border: none; text-align: center; background: transparent; border-radius: 3px; font-variant-numeric: tabular-nums }
+.stepper input[aria-invalid=true] { color: var(--rust); box-shadow: inset 0 -2px var(--rust) }
+.stepper button { min-width: 44px; padding: 0; color: var(--teal) }
+.subtext, summary small { color: var(--muted); font-weight: 450; font-size: 14px }
+.subtext { margin: 9px 0 0 }
+#fine { border-block: 1px solid var(--line); margin-top: 18px }
+summary { font-weight: 650; cursor: pointer; font-size: 15px; padding: 14px 0; min-height: 48px }
+summary small { float: right; font-variant-numeric: tabular-nums }
+#fine .subtext { margin: 0 0 10px }
+#margins { display: grid; gap: 6px }
+.edge { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px }
+.edge .stepper { max-width: none }
+.edge input { font-size: 16px; width: 88px }
+#full { margin: 6px 0 }
+#checkTip, #sideHint { margin-top: 20px }
+#checkTip { font-size: 15px }
+.settings .primary { width: 100%; margin-top: 18px }
+#resultSize { margin-top: 18px; font-variant-numeric: tabular-nums }
+#manual { width: 100%; margin-top: 6px }
+.back { margin-top: 18px; padding: 15px 0; justify-content: start; border-top: 1px solid var(--line); width: 100%; border-radius: 0 }
+.back .icon { transform: rotate(180deg) }
+dialog { background: var(--paper); color: var(--ink); width: min(92vw, 520px); max-height: 89vh; max-height: 89dvh; padding: 22px 26px 26px; border: none; border-radius: 20px; box-shadow: 0 18px 45px #10272026 }
+dialog::backdrop { background: #152f36a8 }
+.dialogTitle h2 { font-size: 22px; line-height: 1.2 }
+.close { width: 44px; border: 1px solid #bacbc0; border-radius: 50% }
+dialog ol { padding-inline-start: 22px; margin: 14px 0 22px }
+dialog li + li { margin-top: 12px }
+dialog p { font-size: 14px; color: var(--muted); padding-top: 15px; border-top: 1px solid var(--line) }
+#openImage { width: min(92vw, 800px); text-align: center }
+#photo { display: block; margin: 16px auto 0; max-width: 100%; max-height: 68vh; object-fit: contain; -webkit-touch-callout: default }
+@media (hover:hover) {
+  .primary:hover { background: var(--forest) }
+  .quiet:hover, .back:hover, nav button:hover { text-decoration: underline; text-underline-offset: 4px }
+  .toolbar button:hover, .stepper button:hover, .close:hover { background: #e0eee4 }
+}
+@media (max-width: 990px) {
+  .shell { width: calc(100% - 68px) }
+  #landing { gap: 34px }
+  .start .primary { min-width: 0; padding-inline: 18px }
+  .start { gap: 14px }
+  .start .primary { font-size: 15px; padding-inline: 14px }
+  #sample { font-size: 14px }
+  .compare { gap: 8px; grid-template-columns: 1fr 30px 1fr }
+  .editor { grid-template-columns: minmax(0, 1fr) 286px }
+  :lang(en) .intro h1 { font-size: 4.3vw }
+  .showcase figcaption { font-size: 14px }
+}
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 36px); max-width: 530px }
+  header { padding: 12px 0 }
+  .brand { gap: 8px; font-size: 19px }
+  .logo { width: 32px; height: 32px }
+  nav { gap: 7px }
+  nav button { font-size: 13px; padding: 0 6px; gap: 5px }
+  #language { padding: 0 10px }
+  #landing { display: flex; flex-direction: column; gap: 23px; padding-top: 25px; align-items: stretch }
+  .intro h1, :lang(en) .intro h1 { font-size: clamp(29px, 8vw, 40px); line-height: 1.15 }
+  .intro h1 br { display: none }
+  .intro h1 span { white-space: nowrap; display: inline-block }
+  :lang(en) .intro h1 br { display: block }
+  .lede { margin-top: 12px; font-size: 15px; line-height: 1.52; max-width: 30em }
+  .start { margin-top: 18px; gap: 16px }
+  .start .primary { flex: 1; max-width: 60%; padding: 0 12px; font-size: 16px; min-height: 49px }
+  .quiet { font-size: 14px; gap: 5px }
+  .privacy { margin-top: 10px; font-size: 12.5px }
+  .showcase { padding: 17px 18px 15px; border-radius: 20px }
+  .showcase .switch { max-width: 300px }
+  .switch button { font-size: 14px; padding: 0 7px; min-height: 40px }
+  .compare { gap: 7px; grid-template-columns: 1fr 26px 1fr; margin: 15px auto 0; max-width: 364px }
+  .compare span { margin-bottom: 6px; font-size: 13px }
+  .compare canvas { border-radius: 10px }
+  .showcase figcaption { margin-top: 17px; font-size: 14px }
+  .orientation { display: block; padding: 17px 0 }
+  .orientation h2 { margin-bottom: 5px; font-size: 17px }
+  .orientation p { font-size: 14px }
+  .workTitle { padding: 9px 0 }
+  .workTitle h1 { font-size: 21px }
+  .editor { display: block }
+  .artboard { border-radius: 14px }
+  .viewport { height: clamp(220px, 37vh, 390px); height: clamp(220px, 37svh, 390px) }
+  .toolbar { padding: 3px 5px; gap: 1px }
+  .toolbar button { font-size: 13px; gap: 4px; padding: 0 8px; min-width: 42px }
+  .toolbar .icon { width: 17px; height: 17px }
+  #zoom { min-width: 46px; font-size: 13px }
+  .settings { padding-top: 14px }
+  .instructions, #checkTip, #sideHint { font-size: 14px; line-height: 1.45 }
+  .count { margin-top: 12px }
+  .count label { font-size: 17px }
+  #fine, #checkTip, #sideHint, #resultSize, .settings .primary { margin-top: 12px }
+  .subtext { font-size: 13px; margin-top: 6px }
+  summary { padding: 11px 0; min-height: 45px }
+  .settings .primary { min-height: 49px }
+  .settings h2 { font-size: 16px; margin-bottom: 8px }
+  .back { margin-top: 10px }
+  dialog { padding: 15px 18px 20px }
+}
+@media (max-width: 370px) {
+  .shell { width: calc(100% - 28px) }
+  header { padding: 8px 0 }
+  .brand { font-size: 17px; gap: 6px }
+  .logo { width: 27px; height: 27px }
+  nav { gap: 3px }
+  nav button { font-size: 13px; padding-inline: 4px }
+  #language { padding: 0 8px }
+  #language .icon { display: none }
+  #landing { padding-top: 18px; gap: 15px }
+  .intro h1 { font-size: 8.1vw }
+  .lede { margin-top: 8px; font-size: 14px }
+  .start { margin-top: 13px; gap: 9px }
+  .start .primary { padding-inline: 9px; font-size: 14px; gap: 6px }
+  .quiet { font-size: 13px; gap: 4px }
+  .privacy { margin-top: 7px; font-size: 12px }
+  .showcase { padding: 12px 13px }
+  .compare { margin-top: 9px; grid-template-columns: 1fr 22px 1fr; gap: 5px }
+  .showcase figcaption { font-size: 13px; margin-top: 13px }
+  .switch button { font-size: 13px; padding: 0 4px }
+  .workTitle h1 { font-size: 19px }
+  .toolbar button { padding: 0 6px }
+  .toolbar { padding: 2px 3px }
+  .stepper input { width: 62px }
+  .viewport { height: 36svh; min-height: 197px }
+}
+.retain { display: flex; align-items: center; gap: 9px; cursor: pointer; min-height: 44px; font-size: 15px; font-weight: 650; margin-top: 8px }
+.retain input { appearance: auto; width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--teal) }
+#retainHint { color: #873419; margin: 0 }
+
+#crowded { margin-top: 12px; font-size: 14px; color: var(--rust) }
+@media (min-width: 761px) and (max-width: 890px) {
+  .start { gap: 10px }
+  .start .primary { padding-inline: 11px; font-size: 14px }
+}
