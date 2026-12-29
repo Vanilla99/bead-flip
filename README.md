@@ -4,6 +4,14 @@ Mirror a fuse bead chart without reversing the lettering in each square. In the 
 
 [Try the sample in English](https://vanilla99.github.io/bead-flip/?lang=en) · [在手机上试一张拼豆图](https://vanilla99.github.io/bead-flip/)
 
+## One box, two patterns · 两张图共用一盒豆
+
+[Try Bead tally](https://vanilla99.github.io/bead-flip/tally/?lang=en) · [打开拼豆备料单](https://vanilla99.github.io/bead-flip/tally/)
+
+The cat needs 4 B11 beads, the flower needs 16, and you have 19. Tap **Swap order** to see which one will be a bead short. Enter counts from each chart’s color key by hand. Leave stock blank for colors you haven’t counted. Changes stay in this tab until you reload.
+
+猫眼用 4 颗 B11，花用 16 颗。手上只有 19 颗，先拼哪张？点「调换顺序」看另一张差在哪儿。照两张图的图例手填用量，库存没数就留空。清单可以截图，刷新后会回到示例。
+
 ## Use it
 
 Open `index.html` with the other files beside it. Choose **English** or use `index.html?lang=en`. For GitHub Pages, serve this folder directly. There is no build step or upload. Your image stays in the current browser tab.

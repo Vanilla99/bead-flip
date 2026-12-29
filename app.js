@@ -124,6 +124,8 @@
 
   function translate() {
     document.documentElement.lang = t('zh-CN', 'en')
+    const tallyPage = location.protocol === 'file:' ? './tally/index.html' : './tally/'
+    $('tally').href = tallyPage + t('', '?lang=en')
     document.title = t('拼豆翻图 · 色号正着看', 'Bead Flip · Mirror a fuse bead chart')
     document.querySelectorAll('[data-en]').forEach(el => {
       el.dataset.zh ??= el.textContent

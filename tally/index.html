@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8f0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="description" content="把两张拼豆图的同一色号加起来，看看手边够不够、从哪一份开始缺。手填图例数字，不用上传图纸。">
+  <title>拼豆备料单 · 两张图一起算</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./count.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<main id="beadExample" class="page">
+  <header><h1>拼豆备料单 · 两色示例</h1></header>
+  <section class="balance">
+    <h2>B11 <strong>差 1 颗</strong></h2>
+    <p>小猫和小花各拼一份。B11 要 4 + 16 = 20 颗。假设手边有 19 颗，小猫先用 4 颗，留给小花的就只有 15 颗。</p>
+    <p>A9 要 9 + 5 = 14 颗。手边还没数，先不算缺多少。</p>
+  </section>
+  <p class="fine">输入框还没准备好。如果一直没出现，请关掉页面再打开。</p>
+  <p class="fine" lang="en">Example only. Cat + flower need 20 B11 beads (4 + 16). With 19, you’re one short. A9 needs 14 (9 + 5), stock unknown. If the inputs don’t appear, reopen the page.</p>
+</main>
+<div id="beadApp" class="page" hidden>
+  <header>
+    <h1>
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g stroke-width="5.5" fill="none">
+        <circle cx="8" cy="8" r="4.6" stroke="#06745d"/><circle cx="8" cy="24" r="4.6" stroke="#ec9d15"/>
+        <circle cx="24" cy="24" r="4.6" stroke="#ec785a"/>
+        <path d="M24 2v12M18 8h12" stroke="#06745d" stroke-width="3.5" stroke-linecap="round"/>
+      </g></svg>
+      <span data-en="Bead tally">拼豆备料单</span>
+    </h1>
+    <button id="language" class="link" type="button">
+      <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.4" ry="8"/><path d="M2 10h16"/></svg>
+      <span data-en="中文">English</span>
+    </button>
+  </header>
+  <main id="editor">
+    <div class="overview">
+      <div class="tools">
+        <span id="scope"></span>
+        <button id="reset" class="link" type="button">清空示例，自己填</button>
+      </div>
+      <section class="balance" aria-live="polite" aria-atomic="true">
+        <h2 id="headline"></h2>
+        <div class="beads" id="beads" aria-hidden="true"></div>
+        <p id="reason"></p>
+        <p id="caution"></p>
+      </section>
+      <section id="schedule">
+        <div class="sectionHead">
+          <h2 data-en="Order &amp; copies">开工顺序和份数</h2>
+          <button id="swap" type="button" class="link">
+            <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14l-4-4M17 14H3l4 4"/></svg>
+            <span data-en="Swap order">调换顺序</span>
+          </button>
+        </div>
+        <div class="jobs" id="jobs"></div>
+        <p class="error" id="quantityError" hidden data-en="Enter at least 1 whole copy of each pattern.">每张图至少做 1 份，填整数。</p>
+      </section>
+    </div>
+    <section class="entry">
+      <div class="sectionHead">
+        <h2 data-en="Per pattern">照图例填一份的用量</h2>
+        <span class="unit" data-en="Beads">单位 · 颗</span>
+      </div>
+      <p class="tip" data-en="Enter 0 for an unused color. Not sure how many you have? Leave it blank.">没用这个色填 0，手边还没数就留空。</p>
+      <div id="columns" class="line labels">
+        <span data-en="Code">色号</span>
+        <span id="column0"></span><span id="column1"></span>
+        <span data-en="On hand">手边有</span>
+      </div>
+      <div id="rows"></div>
+      <button id="add" type="button" class="link secondary">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h12M9 3v12"/></svg>
+        <span data-en="Add color">加一个色号</span>
+      </button>
+      <button id="view" class="primary" type="button"><span data-en="View supply list">看备料清单</span>
+        <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M2 10h16M12 4l6 6-6 6"/></svg>
+      </button>
+      <p class="fine" id="note" data-en="Match each pattern to its key and type in the counts. If the key has no counts, count the squares. Only combine codes from the same bead range.">图纸和图例分开也能抄。先配对，再手填颗数。图例没写颗数就先数格子。只合并同款豆的同一色号。</p>
+      <p class="fine" data-en="Only the colors you enter are checked. Take a screenshot before closing.">只核对填过的色号。关掉页面不会保留，记得先截图。</p>
+    </section>
+  </main>
+  <main id="list" hidden>
+    <div class="sectionHead">
+      <h2 data-en="Supply list">备料清单</h2>
+      <button id="edit" class="link" type="button"><span data-en="Back to edit">返回修改</span></button>
+    </div>
+    <div id="paper"></div>
+  </main>
+  <footer>
+    <a id="flipLink" href="https://vanilla99.github.io/bead-flip/" target="_blank" rel="noopener noreferrer" data-en="Flip a pattern, keep codes readable ↗">左右翻图，色号正着看 ↗</a>
+    <p data-en="Got a different total? GitHub issues are public. Use sample counts and leave out names and photos.">算出的总数不对？GitHub 上的反馈是公开的。举个例子写下用量就好，不用贴图或写姓名。</p>
+    <a id="issuesLink" href="https://github.com/Vanilla99/bead-flip/issues" target="_blank" rel="noopener noreferrer" data-en="View or report issues on GitHub ↗">在 GitHub 查看或反馈问题 ↗</a>
+  </footer>
+  <div id="undoBox" hidden><span id="notice"></span><button id="undo" type="button" data-en="Undo">撤销</button></div>
+</div>
+<template id="job">
+  <div class="job">
+    <div class="nameLine">
+      <span class="sequence"></span>
+      <input class="name" type="text" autocomplete="off" maxlength="18" spellcheck="false">
+    </div>
+    <div class="step">
+      <button type="button" class="minus">−</button>
+      <input class="qty" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done">
+      <button type="button" class="plus">+</button>
+    </div>
+  </div>
+</template>
+<template id="color">
+  <div class="row">
+    <div class="line fields">
+      <input class="code" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" enterkeyhint="next">
+      <input class="per1" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="next">
+      <input class="per2" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="next">
+      <input class="have" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done">
+      <button type="button" class="remove" aria-label="删除">
+        <svg width="18" height="18" fill="none" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M4 14L14 4"/></svg>
+      </button>
+    </div>
+    <div class="answer"></div>
+  </div>
+</template>
+</body>
+</html>
